@@ -4,7 +4,7 @@
   "settings": {
     "siteName": "GOAL",
     "description": "مواعيد ونتائج مباريات كرة القدم",
-    "primaryColor": "#10B981",
+    "primaryColor": "#10b981",
     "timezone": "Asia/Riyadh",
     "defaultTheme": "auto",
     "showChannels": true,
@@ -12,7 +12,7 @@
     "showStadiums": true,
     "showFeatured": true,
     "pollIntervalLive": 30,
-    "pollIntervalNormal": 120,
+    "pollIntervalNormal": 10,
     "optionalMessage": "",
     "githubOwner": "jufain4700",
     "githubRepository": "goal",
