@@ -152,6 +152,7 @@ body{background:radial-gradient(circle at 50% -20%,rgba(200,245,61,.055),transpa
       const saved=loadJSON(LOCAL.fallback,null);if(saved&&validData(saved)){data=saved;baseData=structuredClone(saved);toast('تعذر الاتصال: تم عرض آخر نسخة محفوظة')}
       else{$('#refreshState').textContent='تعذر تحميل البيانات'}
     }
+    reapplyDraft();
     renderAll();schedulePolling();
   }
   function validData(d){return d&&Array.isArray(d.leagues)&&Array.isArray(d.teams)&&Array.isArray(d.channels)&&Array.isArray(d.matches)}
@@ -245,7 +246,29 @@ body{background:radial-gradient(circle at 50% -20%,rgba(200,245,61,.055),transpa
     if(x.matchId&&x.changes){
       const m=data.matches.find(v=>v.id===x.matchId);
       if(m)Object.assign(m,x.changes);
+      else if(x.changes.leagueId&&x.changes.homeTeamId&&x.changes.awayTeamId){
+        data.matches.push({
+          id:x.matchId,
+          leagueId:x.changes.leagueId,
+          homeTeamId:x.changes.homeTeamId,
+          awayTeamId:x.changes.awayTeamId,
+          round:x.changes.round||'',
+          kickoff:x.changes.kickoff,
+          status:x.changes.status||'scheduled',
+          homeScore:x.changes.homeScore??null,
+          awayScore:x.changes.awayScore??null,
+          minute:null,stoppageTime:null,homePenalties:null,awayPenalties:null,
+          stadium:x.changes.stadium||'',channelIds:[],commentator:x.changes.commentator||'',
+          featured:false,notes:x.changes.notes||'',events:[],
+          createdAt:new Date().toISOString(),updatedAt:x.changes.updatedAt||new Date().toISOString()
+        });
+      }
     }
+  }
+  function reapplyDraft(){
+    if(!draft.length||!baseData)return;
+    data=structuredClone(baseData);
+    draft.forEach(x=>applyDraftAction(x,false));
   }
   function quickScore(m,side,delta){const field=side==='home'?'homeScore':'awayScore';const old=Number(m[field]??0);const next=Math.max(0,old+delta);markDraftMatch(m,{[field]:next});toast('تم تحديث النتيجة في المسودة')}
   function setMatchStatus(m,status){let changes={status};if(status==='live-first')changes.minute=changes.minute??1;if(status==='ended')changes.minute=90;if(status==='live-second')changes.minute=46;markDraftMatch(m,changes)}
@@ -309,8 +332,16 @@ body{background:radial-gradient(circle at 50% -20%,rgba(200,245,61,.055),transpa
     if(!hs&&!as&&['scheduled','postponed','cancelled'].includes(v('status')))changes.homeScore=changes.awayScore=null;
     const duplicate=data.matches.some(x=>x.id!==old.id&&x.leagueId===changes.leagueId&&x.homeTeamId===h&&x.awayTeamId===a&&x.kickoff===kickoff);
     if(duplicate){toast('مباراة مكررة موجودة لنفس البطولتين والتاريخ والوقت');return}
-    const idx=data.matches.findIndex(x=>x.id===old.id);if(idx>=0){data.matches[idx]={...old,...changes}}else data.matches.push({...old,...changes});
-    draft.push({action:'حفظ مباراة '+old.id,matchId:old.id,changes:{...changes}});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تم الحفظ في المسودة')
+    const idx=data.matches.findIndex(x=>x.id===old.id);
+    if(idx>=0){
+      data.matches[idx]={...old,...changes};
+      draft.push({action:'حفظ مباراة '+old.id,matchId:old.id,changes:{...changes}});
+    }else{
+      const newMatch={...old,...changes};
+      data.matches.push(newMatch);
+      draft.push({action:'إضافة مباراة '+old.id,matchId:old.id,changes:{...changes},add:newMatch});
+    }
+    saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تم الحفظ في المسودة')
   }
   function openAdmin(){
     if(admin){openAdminShell();return}
