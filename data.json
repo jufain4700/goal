@@ -415,6 +415,29 @@
       "events": [],
       "createdAt": "2026-12-01T09:13:36.743Z",
       "updatedAt": "2026-12-01T09:14:04.242Z"
+    },
+    {
+      "id": "match-79781b26-74c1-4645-ba29-ec2c62fdb9a0",
+      "leagueId": "saudi-roshn",
+      "homeTeamId": "al-hilal",
+      "awayTeamId": "al-nassr",
+      "round": "",
+      "kickoff": "2026-12-12T09:14:00.000Z",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "minute": null,
+      "stoppageTime": null,
+      "homePenalties": null,
+      "awayPenalties": null,
+      "stadium": "",
+      "channelIds": [],
+      "commentator": "",
+      "featured": false,
+      "notes": "",
+      "events": [],
+      "createdAt": "2026-12-01T09:14:29.642Z",
+      "updatedAt": "2026-12-01T09:14:53.425Z"
     }
   ]
 }
