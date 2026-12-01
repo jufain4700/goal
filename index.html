@@ -255,7 +255,26 @@ body{background:radial-gradient(circle at 50% -20%,rgba(200,245,61,.055),transpa
   function openMatchForm(existing=null){
     const m=existing?structuredClone(existing):{id:uid('match'),leagueId:data.leagues[0]?.id||'',homeTeamId:'',awayTeamId:'',round:'',kickoff:new Date().toISOString(),status:'scheduled',homeScore:null,awayScore:null,minute:null,stoppageTime:null,homePenalties:null,awayPenalties:null,stadium:'',channelIds:[],commentator:'',featured:false,notes:'',events:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
     const body=document.createElement('div');body.className='form-grid';
-    function field(name,label,type='text',value='',opts=null){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;let i;if(opts){i=document.createElement('select');opts.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;if(String(o.value)===String(value))op.selected=true;i.append(op)})}else{i=document.createElement(type==='textarea'?'textarea':'input');i.type=type;i.value=value};i.name=name;i.id='fm-'+name;f.append(l,i);body.append(f);return i}
+    function field(name,label,type='text',value='',opts=null){
+      const f=document.createElement('div');f.className='field';
+      const l=document.createElement('label');l.textContent=label;
+      let i;
+      if(opts){
+        i=document.createElement('select');
+        opts.forEach(o=>{
+          const op=document.createElement('option');
+          op.value=o.value;op.textContent=o.label;
+          if(String(o.value)===String(value))op.selected=true;
+          i.append(op);
+        });
+      }else{
+        i=document.createElement(type==='textarea'?'textarea':'input');
+        if(type==='textarea')i.value=value;
+        else i.type=type;
+        i.value=value;
+      }
+      i.name=name;i.id='fm-'+name;f.append(l,i);body.append(f);return i;
+    }
     const leagueSelect=field('league','البطولة','',m.leagueId,data.leagues.map(l=>({value:l.id,label:l.nameAr})));
     const teams=field('home','الفريق الأول','',m.homeTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
     const away=field('away','الفريق الثاني','',m.awayTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
@@ -394,7 +413,17 @@ body{background:radial-gradient(circle at 50% -20%,rgba(200,245,61,.055),transpa
     const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const save=document.createElement('button');save.className='primary-btn';save.textContent='حفظ';save.onclick=()=>{const obj=existing?structuredClone(existing):{};$$('input',body).forEach(i=>obj[i.name]=i.name==='priority'?Number(i.value):i.value);if(!existing){obj.id=uid(key==='teams'?'team':key==='leagues'?'league':'channel');if(key==='teams'){obj.leagueIds=[];obj.colors=[]}if(key==='leagues'){obj.active=true;obj.teams=[]}data[key].push(obj)}else{const i=data[key].findIndex(x=>x.id===existing.id);data[key][i]=obj}draft.push({action:'تعديل قائمة '+key});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderAll();toast('تم الحفظ في المسودة')};ar.append(save);body.append(ar);modal(existing?'تعديل':'إضافة',body)
   }
   function renderEvents(c){const sel=document.createElement('select');data.matches.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(getTeam(m.homeTeamId)?.nameAr||'')+' × '+(getTeam(m.awayTeamId)?.nameAr||'');sel.append(o)});const ar=document.createElement('div');ar.className='actions-row';const add=document.createElement('button');add.className='primary-btn';add.textContent='إضافة حدث';add.onclick=()=>openEventForm(sel.value);ar.append(add);c.append(sel,ar)}
-  function openEventForm(matchId){const body=document.createElement('div');body.className='form-grid';[['minute','الدقيقة','number'],['stoppage','الوقت بدل الضائع','number'],['player','اسم اللاعب','text'],['note','ملاحظات','textarea']].forEach(([name,label,type])=>{const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;const i=document.createElement(type==='textarea'?'textarea':'input');i.type=type;i.name=name;f.append(l,i);body.append(f)});const types=['هدف','هدف عكسي','بطاقة صفراء','بطاقة حمراء','تبديل','ركلة جزاء','ركلة جزاء ضائعة','إلغاء هدف','حدث آخر'];const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent='النوع';const s=document.createElement('select');types.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.append(o)});f.append(l,s);body.append(f);const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const sv=document.createElement('button');sv.className='primary-btn';sv.textContent='حفظ';sv.onclick=()=>{const m=data.matches.find(x=>x.id===matchId);if(!m)return;m.events=m.events||[];m.events.push({minute:Number($('[name=minute]',body).value||0),stoppage:Number($('[name=stoppage]',body).value||0),player:$('[name=player]',body).value,type:s.value,note:$('[name=note]',body).value});draft.push({action:'إضافة حدث '+matchId});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تمت إضافة الحدث للمسودة')};ar.append(sv);body.append(ar);modal('إضافة حدث',body)}
+  function openEventForm(matchId){
+    const body=document.createElement('div');body.className='form-grid';
+    [['minute','الدقيقة','number'],['stoppage','الوقت بدل الضائع','number'],['player','اسم اللاعب','text'],['note','ملاحظات','textarea']].forEach(([name,label,type])=>{
+      const f=document.createElement('div');f.className='field';
+      const l=document.createElement('label');l.textContent=label;
+      const i=document.createElement(type==='textarea'?'textarea':'input');
+      if(type!=='textarea')i.type=type;
+      i.name=name;f.append(l,i);body.append(f);
+    });
+    const types=['هدف','هدف عكسي','بطاقة صفراء','بطاقة حمراء','تبديل','ركلة جزاء','ركلة جزاء ضائعة','إلغاء هدف','حدث آخر'];const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent='النوع';const s=document.createElement('select');types.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.append(o)});f.append(l,s);body.append(f);const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const sv=document.createElement('button');sv.className='primary-btn';sv.textContent='حفظ';sv.onclick=()=>{const m=data.matches.find(x=>x.id===matchId);if(!m)return;m.events=m.events||[];m.events.push({minute:Number($('[name=minute]',body).value||0),stoppage:Number($('[name=stoppage]',body).value||0),player:$('[name=player]',body).value,type:s.value,note:$('[name=note]',body).value});draft.push({action:'إضافة حدث '+matchId});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تمت إضافة الحدث للمسودة')};ar.append(sv);body.append(ar);modal('إضافة حدث',body)
+  }
   function renderSettings(c){const s=data.settings||{};const body=document.createElement('div');body.className='form-grid';[['siteName','اسم الموقع',s.siteName],['primaryColor','اللون الأساسي',s.primaryColor],['pollIntervalNormal','فترة التحديث العادية',s.pollIntervalNormal],['optionalMessage','رسالة الموقع',s.optionalMessage||'']].forEach(([n,l,v])=>{const f=document.createElement('div');f.className='field';const lb=document.createElement('label');lb.textContent=l;const i=document.createElement(n==='optionalMessage'?'textarea':'input');i.name=n;i.value=v||'';if(n==='primaryColor')i.type='color';if(n==='pollIntervalNormal')i.type='number';f.append(lb,i);body.append(f)});const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const sv=document.createElement('button');sv.className='primary-btn';sv.textContent='حفظ';sv.onclick=()=>{$$('input,textarea',body).forEach(i=>data.settings[i.name]=i.name==='pollIntervalNormal'?Number(i.value):i.value);draft.push({action:'تعديل إعدادات الموقع'});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();toast('تم حفظ إعدادات الموقع في المسودة')};ar.append(sv);body.append(ar);c.append(body)}
   function renderBackup(c){const ar=document.createElement('div');ar.className='actions-row';const dl=document.createElement('button');dl.className='secondary-btn';dl.textContent='تنزيل data.json';dl.onclick=downloadBackup;const up=document.createElement('button');up.className='secondary-btn';up.textContent='استيراد نسخة';up.onclick=()=>importBackup(c);ar.append(dl,up);c.append(ar);const rm=document.createElement('button');rm.className='danger-btn';rm.textContent='حذف بيانات الإدارة من هذا الجهاز';rm.onclick=()=>openConfirm('حذف بيانات الإدارة؟','ستحذف إعداد التشفير محليًا.',()=>{localStorage.removeItem(LOCAL.admin);token='';admin=false;closeModal();toast('تم حذف بيانات الإدارة')});c.append(rm)}
   function downloadBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
