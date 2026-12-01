@@ -37,6 +37,7 @@
         <div class="segmented" id="filters">
           <button class="active" data-filter="all">الكل</button><button data-filter="live">مباشر الآن</button><button data-filter="upcoming">لم تبدأ</button><button data-filter="ended">انتهت</button><button data-filter="favorite">المفضلة</button>
         </div>
+        <button class="primary-btn" id="adminAddMatch" style="display:none;white-space:nowrap">إضافة مباراة</button>
         <button class="icon-btn" id="refreshBtn" title="تحديث"><i data-lucide="refresh-cw"></i></button>
       </div>
       <div class="refresh-state" id="refreshState">جارٍ تحميل البيانات</div>
@@ -141,7 +142,12 @@
     if(admin){const tools=document.createElement('div');tools.className='admin-tools';[[ 'زيادة هدف محلي','plus',()=>quickScore(m,'home',1)],['نقص هدف محلي','minus',()=>quickScore(m,'home',-1)],['بدء المباراة','play',()=>setMatchStatus(m,'live-first')],['إنهاء المباراة','square',()=>setMatchStatus(m,'ended')],['تعديل','pencil',()=>openMatchForm(m)],['حذف','trash-2',()=>deleteMatch(m)]].forEach(([title,icon,fn])=>{const b=document.createElement('button');b.title=title;b.innerHTML=`<i data-lucide="${icon}"></i>`;b.onclick=e=>{e.stopPropagation();fn()};tools.append(b)});center.append(tools)}
     return row
   }
-  function renderAll(){renderDateStrip();renderSidebar();renderMatches();refreshFilters();refreshIcons()}
+  function renderAll(){
+    renderDateStrip();renderSidebar();renderMatches();refreshFilters();
+    const add=$('#adminAddMatch');
+    if(add){add.style.display=admin?'inline-block':'none';add.onclick=()=>openMatchForm()}
+    refreshIcons();
+  }
   function refreshFilters(){ $$('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter))}
   function toggleFav(type,id){const i=fav[type].indexOf(id);if(i>=0)fav[type].splice(i,1);else fav[type].push(id);saveJSON(LOCAL.favorites,fav);renderMatches();toast(i>=0?'تمت الإزالة من المفضلة':'أضيفت إلى المفضلة')}
   function openMatch(m){
@@ -190,7 +196,20 @@
     const m=existing?structuredClone(existing):{id:uid('match'),leagueId:data.leagues[0]?.id||'',homeTeamId:'',awayTeamId:'',round:'',kickoff:new Date().toISOString(),status:'scheduled',homeScore:null,awayScore:null,minute:null,stoppageTime:null,homePenalties:null,awayPenalties:null,stadium:'',channelIds:[],commentator:'',featured:false,notes:'',events:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
     const body=document.createElement('div');body.className='form-grid';
     function field(name,label,type='text',value='',opts=null){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;let i;if(opts){i=document.createElement('select');opts.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;if(String(o.value)===String(value))op.selected=true;i.append(op)})}else{i=document.createElement(type==='textarea'?'textarea':'input');i.type=type;i.value=value};i.name=name;i.id='fm-'+name;f.append(l,i);body.append(f);return i}
-    field('league','البطولة','',m.leagueId,data.leagues.map(l=>({value:l.id,label:l.nameAr})));const teams=field('home','الفريق الأول','',m.homeTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);const away=field('away','الفريق الثاني','',m.awayTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
+    const leagueSelect=field('league','البطولة','',m.leagueId,data.leagues.map(l=>({value:l.id,label:l.nameAr})));
+    const teams=field('home','الفريق الأول','',m.homeTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
+    const away=field('away','الفريق الثاني','',m.awayTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
+    leagueSelect.onchange=()=>{
+      const league=data.leagues.find(l=>l.id===leagueSelect.value);
+      const leagueTeamIds=new Set((league?.teams||[]).concat(data.teams.filter(t=>t.leagueIds?.includes(league?.id)).map(t=>t.id)));
+      [teams,away].forEach(select=>{
+        const current=select.value;
+        select.replaceChildren();
+        [{value:'',label:'اختر فريقًا'},...data.teams.filter(t=>leagueTeamIds.size?leagueTeamIds.has(t.id):true).map(t=>({value:t.id,label:t.nameAr}))].forEach(o=>{
+          const op=document.createElement('option');op.value=o.value;op.textContent=o.label;if(o.value===current)op.selected=true;select.append(op);
+        });
+      });
+    };
     const dateTime=new Date(m.kickoff);const date=riyadhDate(dateTime);const time=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(dateTime);
     field('round','الجولة','text',m.round||'');field('date','التاريخ','date',date);field('time','الوقت','time',time);
     field('status','الحالة','',m.status,[['scheduled','لم تبدأ'],['live-first','مباشر – الشوط الأول'],['live-break','استراحة'],['live-second','مباشر – الشوط الثاني'],['extra-time','وقت إضافي'],['penalties','ركلات ترجيح'],['ended','انتهت'],['postponed','مؤجلة'],['cancelled','ملغاة'],['paused','متوقفة']].map(x=>({value:x[0],label:x[1]})));
@@ -200,10 +219,17 @@
     const full=document.createElement('div');full.append(body);modal(existing?'تعديل المباراة':'إضافة مباراة',full)
   }
   function saveMatchForm(old,body){
-    const v=n=>$('#fm-'+n,body)?.value??'';const h=v('home'),a=v('away');if(!h||!a||h===a){toast('اختر فريقين مختلفين');return}const hs=v('homeScore'),as=v('awayScore');
-    const kickoff=new Date(v('date')+'T'+v('time')+':00').toISOString();
+    const v=n=>$('#fm-'+n,body)?.value??'';const h=v('home'),a=v('away');
+    if(!h||!a||h===a){toast('اختر فريقين مختلفين');return}
+    const hs=v('homeScore'),as=v('awayScore');
+    const date=v('date'),time=v('time');
+    if(!date||!time){toast('أدخل تاريخ ووقت المباراة');return}
+    let kickoff,kickedOff;
+    try{kickedOff=new Date(date+'T'+time+':00');kickoff=kickedOff.toISOString();if(Number.isNaN(kickedOff.getTime()))throw new Error()}catch(e){toast('تاريخ أو وقت المباراة غير صالح');return}
     const changes={leagueId:v('league'),round:v('round'),homeTeamId:h,awayTeamId:a,kickoff,status:v('status'),homeScore:hs===''?null:Number(hs),awayScore:as===''?null:Number(as),stadium:v('stadium'),commentator:v('commentator'),notes:v('notes'),updatedAt:new Date().toISOString()};
     if(!hs&&!as&&['scheduled','postponed','cancelled'].includes(v('status')))changes.homeScore=changes.awayScore=null;
+    const duplicate=data.matches.some(x=>x.id!==old.id&&x.leagueId===changes.leagueId&&x.homeTeamId===h&&x.awayTeamId===a&&x.kickoff===kickoff);
+    if(duplicate){toast('مباراة مكررة موجودة لنفس البطولتين والتاريخ والوقت');return}
     const idx=data.matches.findIndex(x=>x.id===old.id);if(idx>=0){data.matches[idx]={...old,...changes}}else data.matches.push({...old,...changes});
     draft.push({action:'حفظ مباراة '+old.id,matchId:old.id,changes:{...changes}});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تم الحفظ في المسودة')
   }
@@ -236,7 +262,7 @@
   function b64(a){let s='';a.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
   function b64d(s){const a=atob(s),out=new Uint8Array(a.length);for(let i=0;i<a.length;i++)out[i]=a.charCodeAt(i);return out}
   function resetInactivity(){clearTimeout(inactivityTimer);inactivityTimer=setTimeout(()=>logout(),15*60*1000)}
-  function logout(){token='';admin=false;closeModal();renderMatches();toast('تم تسجيل الخروج وإغلاق وضع الإدارة')}
+  function logout(){token='';admin=false;closeModal();renderAll();toast('تم تسجيل الخروج وإغلاق وضع الإدارة')}
   function openAdminShell(){
     const body=document.createElement('div');body.className='admin-shell';
     const nav=document.createElement('nav');nav.className='admin-nav';const content=document.createElement('div');content.className='admin-content';
