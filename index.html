@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="GOAL - مواعيد ونتائج مباريات كرة القدم">
+  <title>GOAL</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+:root{--primary:#10B981;--primary-dark:#047857;--live:#FF453A;--bg:#F2F2F7;--card:#FFFFFF;--text:#111827;--muted:#6B7280;--border:#E5E7EB;--shadow:0 8px 28px rgba(15,23,42,.08);--radius:20px}
+:root[data-theme="dark"]{--bg:#0B0D10;--card:#171A20;--text:#F5F5F7;--muted:#A1A1AA;--border:#282C34;--shadow:0 10px 32px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.icon-btn{width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:color-mix(in srgb,var(--card) 88%,transparent);display:grid;place-items:center}.icon-btn svg{width:19px;height:19px}.topbar{height:68px;padding:env(safe-area-inset-top) 18px 0;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:8px;margin-inline-end:auto}.brand-mark{font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--primary-dark)}.brand-ball{width:30px;height:30px;border-radius:50%;background:var(--primary);display:grid;place-items:center;color:white}.brand-ball svg{width:17px}.top-date{font-size:12px;color:var(--muted);margin-inline-start:4px}.top-actions{display:flex;gap:7px}.top-actions .icon-btn{width:38px;height:38px}.layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;padding:12px 18px 100px}.sidebar{position:sticky;top:80px;height:calc(100vh - 92px);overflow:auto}.side-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px}.side-title{padding:8px 10px;font-weight:800}.league-filter{width:100%;border:0;background:transparent;border-radius:12px;padding:9px 10px;text-align:right;display:flex;align-items:center;gap:8px}.league-filter.active{background:rgba(16,185,129,.12);color:var(--primary-dark)}.league-filter img,.league-filter .mini-logo{width:28px;height:28px}.main{min-width:0}.date-strip-wrap{background:var(--card);border:1px solid var(--border);border-radius:18px;margin-bottom:10px;padding:6px}.date-strip{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}.date-strip::-webkit-scrollbar{display:none}.date-btn{min-width:64px;height:58px;border:0;border-radius:14px;background:transparent;text-align:center;flex:0 0 auto}.date-btn .day-name{display:block;font-size:11px;color:var(--muted)}.date-btn .day-num{display:block;font-size:17px;font-weight:800}.date-btn.selected{background:var(--primary);color:white}.date-btn.selected .day-name{color:white}.date-btn.real:not(.selected){box-shadow:inset 0 0 0 1.5px var(--primary)}.today-btn{position:absolute}.controls{display:flex;align-items:center;gap:8px;margin:8px 0}.segmented{background:var(--card);border:1px solid var(--border);padding:4px;border-radius:15px;display:flex;overflow-x:auto;scrollbar-width:none;flex:1}.segmented button{border:0;background:transparent;border-radius:11px;padding:8px 10px;white-space:nowrap;font-size:13px}.segmented button.active{background:var(--primary);color:white}.refresh-state{font-size:11px;color:var(--muted);white-space:nowrap}.league-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin:10px 0;overflow:hidden}.league-head{height:58px;padding:10px 12px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border)}.league-logo{width:38px;height:38px;border-radius:10px;object-fit:contain;background:var(--bg);display:grid;place-items:center;font-weight:800;color:var(--primary-dark)}.league-name{font-weight:800;font-size:14px}.league-meta{font-size:11px;color:var(--muted);margin-top:2px}.league-head .spacer{flex:1}.match-row{min-height:76px;padding:9px 12px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:minmax(110px,1fr) 94px minmax(110px,1fr) 40px;align-items:center;gap:8px;cursor:pointer}.match-row:last-child{border-bottom:0}.team{display:flex;align-items:center;gap:7px;min-width:0}.team.away{flex-direction:row-reverse}.team-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.team-logo{width:34px;height:34px;border-radius:50%;object-fit:contain;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:11px}.match-center{text-align:center}.match-score{font-size:21px;font-weight:800;direction:ltr}.match-time{font-size:16px;font-weight:800}.match-status{font-size:10px;color:var(--muted);margin-top:3px}.match-status.live{color:var(--live)}.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--live);margin-inline-end:4px;animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.35}}.match-actions{display:grid;gap:4px}.match-actions button{border:0;background:transparent;padding:5px;border-radius:8px}.match-actions svg{width:17px;height:17px}.admin-tools{display:flex;gap:3px;justify-content:center;margin-top:5px}.admin-tools button{border:1px solid var(--border);border-radius:7px;background:var(--card);height:25px;min-width:25px;padding:0 5px}.empty{text-align:center;padding:60px 20px;color:var(--muted)}.empty svg{width:42px;height:42px;color:var(--primary)}.bottom-nav{display:none}.skeleton{height:76px;border-radius:12px;margin:8px 12px;background:linear-gradient(90deg,var(--card),var(--border),var(--card));background-size:200% 100%;animation:shimmer 1.3s infinite}@keyframes shimmer{to{background-position:-200% 0}}.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(680px,100%);max-height:min(88vh,820px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}.modal-head{position:sticky;top:0;background:var(--card);z-index:2;display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}.modal-head h2{font-size:17px;margin:0}.modal-head .spacer{flex:1}.modal-body{padding:16px}.detail-teams{display:grid;grid-template-columns:1fr 100px 1fr;align-items:center;text-align:center}.detail-team{display:flex;flex-direction:column;align-items:center;gap:7px}.detail-team img{width:64px;height:64px;border-radius:18px;object-fit:contain;background:var(--bg)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.detail-item{background:var(--bg);border-radius:13px;padding:10px}.detail-item small{display:block;color:var(--muted);margin-bottom:3px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(16,185,129,.12)}.primary-btn,.secondary-btn,.danger-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700}.primary-btn{background:var(--primary);color:white}.secondary-btn{background:var(--bg);border:1px solid var(--border)}.danger-btn{background:#FFE4E2;color:#B42318}.actions-row{display:flex;gap:7px;justify-content:flex-end;margin-top:12px}.search-panel{position:fixed;inset:68px 0 auto;z-index:60;padding:10px 18px}.search-box{max-width:760px;margin:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.search-box input{width:100%;border:0;padding:14px 16px;background:transparent;outline:0}.search-results{max-height:420px;overflow:auto;padding:6px}.search-result{padding:10px;border-radius:12px;display:flex;gap:9px;align-items:center}.search-result:hover{background:var(--bg)}.toast-wrap{position:fixed;z-index:100;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px}.toast{background:#111827;color:white;border-radius:14px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow);animation:toastIn .25s}.draft-bar{position:fixed;z-index:55;bottom:74px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));background:#111827;color:white;border-radius:16px;padding:9px 10px;display:none;align-items:center;gap:8px;box-shadow:var(--shadow)}.draft-bar.show{display:flex}.draft-bar span{flex:1}.admin-shell{display:grid;grid-template-columns:190px 1fr;min-height:500px}.admin-nav{border-inline-end:1px solid var(--border);padding:8px}.admin-nav button{width:100%;border:0;background:transparent;text-align:right;padding:10px;border-radius:10px}.admin-nav button.active{background:rgba(16,185,129,.12);color:var(--primary-dark)}.admin-content{padding:14px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat-card{background:var(--bg);border-radius:14px;padding:12px}.stat-card strong{display:block;font-size:22px}.table-wrap{overflow:auto}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{border-bottom:1px solid var(--border);padding:8px;text-align:right;white-space:nowrap}.bulk-grid{width:100%;min-width:760px}.bulk-grid input,.bulk-grid select{min-width:100px}.offline{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:90;background:#B42318;color:white;border-radius:12px;padding:8px 14px;display:none}.offline.show{display:block}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}}@media(max-width:820px){.topbar{padding-inline:12px}.top-date{display:none}.layout{display:block;padding:8px 8px 92px}.sidebar{display:none}.brand-mark{font-size:20px}.match-row{grid-template-columns:minmax(92px,1fr) 82px minmax(92px,1fr) 34px;padding:8px}.team{gap:4px}.team-logo{width:30px;height:30px}.team-name{font-size:12px}.bottom-nav{display:flex;position:fixed;z-index:40;bottom:0;inset-inline:0;height:calc(64px + env(safe-area-inset-bottom));padding:7px 12px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--border)}.bottom-nav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}.bottom-nav svg{width:20px;height:20px}.modal-backdrop.open{align-items:flex-end;padding:0}.modal{width:100%;max-height:86vh;border-radius:24px 24px 0 0}.detail-grid,.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-shell{grid-template-columns:1fr}.admin-nav{display:flex;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--border)}.admin-nav button{width:auto;white-space:nowrap}.stat-grid{grid-template-columns:repeat(2,1fr)}.draft-bar{bottom:74px}.search-panel{inset:68px 0 auto;padding:6px}.toast-wrap{bottom:82px}}@media(max-width:390px){.top-actions #themeBtn{display:none}.match-row{grid-template-columns:minmax(82px,1fr) 72px minmax(82px,1fr) 28px}.team-name{max-width:58px}.team-logo{width:27px;height:27px}.match-score{font-size:19px}.controls{gap:5px}.segmented button{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">GOAL</span><span class="brand-ball"><i data-lucide="circle-dot"></i></span></div>
+    <div class="top-date" id="topDate"></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchBtn" title="بحث" aria-label="بحث"><i data-lucide="search"></i></button>
+      <button class="icon-btn" id="themeBtn" title="المظهر" aria-label="المظهر"><i data-lucide="sun-moon"></i></button>
+      <button class="icon-btn" id="calendarBtn" title="التقويم" aria-label="التقويم"><i data-lucide="calendar-days"></i></button>
+      <button class="icon-btn" id="adminBtn" title="لوحة الإدارة" aria-label="لوحة الإدارة"><i data-lucide="lock-keyhole"></i></button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar"><div class="side-card"><div class="side-title">البطولات</div><div id="leagueSidebar"></div></div></aside>
+    <section class="main">
+      <div class="date-strip-wrap"><div class="date-strip" id="dateStrip"></div></div>
+      <div class="controls">
+        <div class="segmented" id="filters">
+          <button class="active" data-filter="all">الكل</button><button data-filter="live">مباشر الآن</button><button data-filter="upcoming">لم تبدأ</button><button data-filter="ended">انتهت</button><button data-filter="favorite">المفضلة</button>
+        </div>
+        <button class="icon-btn" id="refreshBtn" title="تحديث"><i data-lucide="refresh-cw"></i></button>
+      </div>
+      <div class="refresh-state" id="refreshState">جارٍ تحميل البيانات</div>
+      <div id="matchesRoot"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button id="navMatches"><i data-lucide="calendar-range"></i><span>المباريات</span></button>
+    <button id="navFavorites"><i data-lucide="star"></i><span>المفضلة</span></button>
+    <button id="navLeagues"><i data-lucide="trophy"></i><span>البطولات</span></button>
+  </nav>
+  <div class="offline" id="offlineNotice">أنت غير متصل — تعرض آخر بيانات محفوظة</div>
+  <div class="search-panel" id="searchPanel" hidden><div class="search-box"><input id="searchInput" placeholder="ابحث عن فريق أو بطولة أو دولة أو مباراة" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+  <div class="draft-bar" id="draftBar"><strong id="draftCount">0 تعديلات</strong><span>مسودة غير منشورة</span><button class="secondary-btn" id="previewDraft">معاينة</button><button class="primary-btn" id="publishDraft">نشر</button></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script>
+  'use strict';
+  const TZ='Asia/Riyadh';
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const LOCAL={favorites:'goal-favorites',theme:'goal-theme',draft:'goal-draft',fallback:'goal-data-fallback',admin:'goal-admin-v1'};
+  let data={schemaVersion:1,lastUpdated:null,settings:{},leagues:[],teams:[],channels:[],matches:[]};
+  let baseData=null, draft=[], selectedDate=riyadhDate(new Date()), filter='all', leagueFilter='', admin=false, token='';
+  let pollingTimer=null, searchTimer=null, inactivityTimer=null, lastDirtyHash='';
+  const fav=loadJSON(LOCAL.favorites,{teams:[],leagues:[],matches:[]});
+  function loadJSON(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+  function saveJSON(k,v){localStorage.setItem(k,JSON.stringify(v))}
+  function riyadhDate(d){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+  function formatDate(iso){return new Intl.DateTimeFormat('ar-SA',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date(iso))}
+  function formatTime(iso){return new Intl.DateTimeFormat('ar-SA',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(iso))}
+  function uid(prefix){return prefix+'-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+  function getTeam(id){return data.teams.find(t=>t.id===id)}
+  function getLeague(id){return data.leagues.find(l=>l.id===id)}
+  function sanitize(s){return String(s||'').replace(/[<>]/g,'')}
+  function toast(msg,type=''){const el=document.createElement('div');el.className='toast';el.textContent=msg;if(type)el.dataset.type=type;$('#toastWrap').appendChild(el);setTimeout(()=>el.remove(),3500)}
+  function modal(title,body){$('#modal').replaceChildren();const h=document.createElement('div');h.className='modal-head';const ht=document.createElement('h2');ht.textContent=title;const sp=document.createElement('div');sp.className='spacer';const x=document.createElement('button');x.className='icon-btn';x.innerHTML='<i data-lucide="x"></i>';x.onclick=closeModal;h.append(ht,sp,x);const b=document.createElement('div');b.className='modal-body';if(typeof body==='string')b.innerHTML=body;else b.append(body);$('#modal').append(h,b);$('#modalBackdrop').classList.add('open');refreshIcons()}
+  function closeModal(){ $('#modalBackdrop').classList.remove('open');$('#modal').replaceChildren()}
+  function refreshIcons(){if(window.lucide)lucide.createIcons({attrs:{'stroke-width':1.8}})}
+  function setTheme(mode){const chosen=mode||(localStorage.getItem(LOCAL.theme)||'auto');let actual=chosen==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):chosen;document.documentElement.dataset.theme=actual==='dark'?'dark':'light';localStorage.setItem(LOCAL.theme,chosen)}
+  function logoHTML(obj,cls='team-logo'){if(obj&&obj.logo)return `<img class="${cls}" src="${sanitize(obj.logo)}" alt="" loading="lazy">`;if(cls.includes('team'))return `<span class="${cls}" style="color:${sanitize((obj&&obj.colors&&obj.colors[0])||'var(--primary-dark)')}">${sanitize((obj&&obj.shortName||obj&&obj.nameAr||'?').slice(0,2))}</span>`;return `<span class="${cls}">${sanitize((obj&&obj.nameAr||'?').slice(0,2))}</span>`}
+  async function loadData(force=false){
+    $('#matchesRoot').innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+    try{
+      let res=await fetch('./data.json',{cache:'no-store'});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const next=await res.json();
+      if(!validData(next))throw new Error('بنية بيانات غير صالحة');
+      data=next;baseData=structuredClone(next);saveJSON(LOCAL.fallback,next);
+      $('#offlineNotice').classList.remove('show');
+      $('#refreshState').textContent='آخر تحديث '+formatDate(next.lastUpdated||new Date().toISOString());
+    }catch(e){
+      const saved=loadJSON(LOCAL.fallback,null);if(saved&&validData(saved)){data=saved;baseData=structuredClone(saved);toast('تعذر الاتصال: تم عرض آخر نسخة محفوظة')}
+      else{$('#refreshState').textContent='تعذر تحميل البيانات'}
+    }
+    renderAll();schedulePolling();
+  }
+  function validData(d){return d&&Array.isArray(d.leagues)&&Array.isArray(d.teams)&&Array.isArray(d.channels)&&Array.isArray(d.matches)}
+  function riyadhParts(iso){const d=new Date(iso||Date.now());return riyadhDate(d)}
+  function matchForDay(m){return riyadhParts(m.kickoff)===selectedDate}
+  function liveStatus(m){return ['live-first','live-break','live-second','extra-time','penalties'].includes(m.status)}
+  function statusText(m){const map={'scheduled':'لم تبدأ','live-first':'مباشر – الشوط الأول','live-break':'استراحة','live-second':'مباشر – الشوط الثاني','extra-time':'وقت إضافي','penalties':'ركلات ترجيح','ended':'انتهت','postponed':'مؤجلة','cancelled':'ملغاة','paused':'متوقفة'};return map[m.status]||m.status}
+  function matchesForSelected(){
+    let ms=data.matches.filter(matchForDay);
+    if(leagueFilter)ms=ms.filter(m=>m.leagueId===leagueFilter);
+    if(filter==='live')ms=ms.filter(liveStatus);
+    if(filter==='upcoming')ms=ms.filter(m=>m.status==='scheduled');
+    if(filter==='ended')ms=ms.filter(m=>m.status==='ended');
+    if(filter==='favorite')ms=ms.filter(m=>fav.matches.includes(m.id)||fav.teams.includes(m.homeTeamId)||fav.teams.includes(m.awayTeamId)||fav.leagues.includes(m.leagueId));
+    return ms;
+  }
+  function renderDateStrip(){
+    const root=$('#dateStrip');root.replaceChildren();
+    const today=riyadhDate(new Date());const center=new Date(selectedDate+'T12:00:00');
+    for(let i=-3;i<=10;i++){const d=new Date(center);d.setDate(center.getDate()+i);const key=riyadhDate(d);const btn=document.createElement('button');btn.className='date-btn';if(key===selectedDate)btn.classList.add('selected');if(key===today)btn.classList.add('real');
+      const name=document.createElement('span');name.className='day-name';name.textContent=i===-1?'أمس':i===0?'اليوم':i===1?'غدًا':new Intl.DateTimeFormat('ar-SA',{timeZone:TZ,weekday:'short'}).format(d);
+      const num=document.createElement('span');num.className='day-num';num.textContent=new Intl.DateTimeFormat('ar-SA',{timeZone:TZ,day:'numeric',month:'numeric'}).format(d);
+      btn.append(name,num);btn.onclick=()=>{selectedDate=key;renderAll();};root.append(btn)}
+  }
+  function renderSidebar(){
+    const root=$('#leagueSidebar');root.replaceChildren();
+    const all=document.createElement('button');all.className='league-filter'+(leagueFilter?'':' active');all.textContent='جميع البطولات';all.onclick=()=>{leagueFilter='';renderAll()};root.append(all);
+    [...data.leagues].sort((a,b)=>a.priority-b.priority).filter(l=>l.active).forEach(l=>{const b=document.createElement('button');b.className='league-filter'+(leagueFilter===l.id?' active':'');b.appendChild(makeLogo(l,'mini-logo'));const s=document.createElement('span');s.textContent=l.nameAr;b.append(s);b.onclick=()=>{leagueFilter=l.id;renderAll};root.append(b)})
+  }
+  function makeLogo(obj,cls){if(obj.logo){const i=document.createElement('img');i.src=sanitize(obj.logo);i.className=cls;i.loading='lazy';i.alt='';return i}const s=document.createElement('span');s.className=cls;s.textContent=sanitize((obj.nameAr||obj.shortName||'?').slice(0,2));return s}
+  function renderMatches(){
+    const root=$('#matchesRoot');root.replaceChildren();const ms=matchesForSelected();
+    if(!ms.length){const e=document.createElement('div');e.className='empty';e.innerHTML='<i data-lucide="calendar-x"></i><p>لا توجد مباريات في هذا اليوم</p>';root.append(e);refreshIcons();return}
+    const grouped=new Map();ms.forEach(m=>{if(!grouped.has(m.leagueId))grouped.set(m.leagueId,[]);grouped.get(m.leagueId).push(m)});
+    [...grouped.entries()].sort((a,b)=>(getLeague(a[0])?.priority||99)-(getLeague(b[0])?.priority||99)).forEach(([leagueId,matches])=>{const league=getLeague(leagueId)||{nameAr:'بطولة غير معروفة',country:''};const sec=document.createElement('section');sec.className='league-section';
+      const head=document.createElement('div');head.className='league-head';head.appendChild(makeLogo(league,'league-logo'));const title=document.createElement('div');const name=document.createElement('div');name.className='league-name';name.textContent=league.nameAr;const meta=document.createElement('div');meta.className='league-meta';meta.textContent=(league.country?league.country+' · ':'')+(matches[0].round||'')+' · '+matches.length+' مباراة';title.append(name,meta);const sp=document.createElement('span');sp.className='spacer';const favb=document.createElement('button');favb.className='icon-btn';favb.innerHTML=fav.leagues.includes(leagueId)?'<i data-lucide="star"></i>':'<i data-lucide="star"></i>';favb.onclick=e=>{e.stopPropagation();toggleFav('leagues',leagueId)};head.append(title,sp,favb);sec.append(head);
+      matches.forEach(m=>sec.appendChild(matchRow(m)));root.append(sec)});
+  }
+  function matchRow(m){
+    const home=getTeam(m.homeTeamId)||{nameAr:'فريق أول',shortName:'فريق'},away=getTeam(m.awayTeamId)||{nameAr:'فريق ثاني',shortName:'فريق'};const row=document.createElement('article');row.className='match-row';row.dataset.id=m.id;
+    const ht=document.createElement('div');ht.className='team';ht.appendChild(makeLogo(home,'team-logo'));const hn=document.createElement('span');hn.className='team-name';hn.textContent=home.nameAr;ht.append(hn);
+    const at=document.createElement('div');at.className='team away';at.appendChild(makeLogo(away,'team-logo'));const an=document.createElement('span');an.className='team-name';an.textContent=away.nameAr;at.append(an);
+    const center=document.createElement('div');center.className='match-center';
+    if(['scheduled','postponed','cancelled'].includes(m.status)){const tm=document.createElement('div');tm.className='match-time';tm.textContent=m.status==='postponed'?'مؤجلة':m.status==='cancelled'?'ملغاة':formatTime(m.kickoff);center.append(tm)}else{const sc=document.createElement('div');sc.className='match-score';sc.textContent=(m.homeScore??'-')+' : '+(m.awayScore??'-');center.append(sc)}
+    const st=document.createElement('div');st.className='match-status'+(liveStatus(m)?' live':'');if(liveStatus(m)){const dot=document.createElement('span');dot.className='live-dot';st.append(dot)}st.append(document.createTextNode(statusText(m)+(m.minute?' · '+m.minute+'′':'')));center.append(st);
+    const acts=document.createElement('div');acts.className='match-actions';const fb=document.createElement('button');fb.innerHTML=fav.matches.includes(m.id)?'<i data-lucide="star"></i>':'<i data-lucide="star"></i>';fb.onclick=e=>{e.stopPropagation();toggleFav('matches',m.id)};const sh=document.createElement('button');sh.innerHTML='<i data-lucide="share-2"></i>';sh.onclick=e=>{e.stopPropagation();shareMatch(m)};acts.append(fb,sh);
+    row.append(ht,center,at,acts);row.onclick=()=>openMatch(m);
+    if(admin){const tools=document.createElement('div');tools.className='admin-tools';[[ 'زيادة هدف محلي','plus',()=>quickScore(m,'home',1)],['نقص هدف محلي','minus',()=>quickScore(m,'home',-1)],['بدء المباراة','play',()=>setMatchStatus(m,'live-first')],['إنهاء المباراة','square',()=>setMatchStatus(m,'ended')],['تعديل','pencil',()=>openMatchForm(m)],['حذف','trash-2',()=>deleteMatch(m)]].forEach(([title,icon,fn])=>{const b=document.createElement('button');b.title=title;b.innerHTML=`<i data-lucide="${icon}"></i>`;b.onclick=e=>{e.stopPropagation();fn()};tools.append(b)});center.append(tools)}
+    return row
+  }
+  function renderAll(){renderDateStrip();renderSidebar();renderMatches();refreshFilters();refreshIcons()}
+  function refreshFilters(){ $$('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter))}
+  function toggleFav(type,id){const i=fav[type].indexOf(id);if(i>=0)fav[type].splice(i,1);else fav[type].push(id);saveJSON(LOCAL.favorites,fav);renderMatches();toast(i>=0?'تمت الإزالة من المفضلة':'أضيفت إلى المفضلة')}
+  function openMatch(m){
+    const home=getTeam(m.homeTeamId)||{},away=getTeam(m.awayTeamId)||{},league=getLeague(m.leagueId)||{};
+    const body=document.createElement('div');
+    body.innerHTML=`<div class="detail-teams"><div class="detail-team"><div id="dh"></div><strong>${sanitize(home.nameAr||'فريق أول')}</strong></div><div><div class="match-score">${m.homeScore??'-'} : ${m.awayScore??'-'}</div><small>${sanitize(statusText(m))}</small></div><div class="detail-team"><div id="da"></div><strong>${sanitize(away.nameAr||'فريق ثاني')}</strong></div></div>`;
+    $('#dh',body)?.appendChild(makeLogo(home,'team-logo'));$('#da',body)?.appendChild(makeLogo(away,'team-logo'));body.querySelector('#dh').style.cssText='width:64px;height:64px';body.querySelector('#da').style.cssText='width:64px;height:64px';
+    const grid=document.createElement('div');grid.className='detail-grid';
+    [['التاريخ',formatDate(m.kickoff)],['التوقيت',formatTime(m.kickoff)],['البطولة',league.nameAr],['الجولة',m.round],['الملعب',m.stadium],['القناة',(m.channelIds||[]).map(id=>data.channels.find(c=>c.id===id)?.name).filter(Boolean).join('،')],['المعلق',m.commentator],['ركلات الترجيح',m.homePenalties!=null&&m.awayPenalties!=null?`${m.homePenalties} - ${m.awayPenalties}`:'']].forEach(([k,v])=>{if(!v)return;const i=document.createElement('div');i.className='detail-item';const s=document.createElement('small');s.textContent=k;const t=document.createElement('span');t.textContent=v;i.append(s,t);grid.append(i)});
+    if(m.notes){const n=document.createElement('div');n.className='detail-item';n.style.gridColumn='1/-1';const s=document.createElement('small');s.textContent='ملاحظات';const t=document.createElement('span');t.textContent=m.notes;n.append(s,t);grid.append(n)}body.append(grid);
+    if(m.events?.length){const ev=document.createElement('div');ev.className='detail-grid';m.events.sort((a,b)=>a.minute-b.minute).forEach(x=>{const i=document.createElement('div');i.className='detail-item';i.textContent=`${x.minute||0}′ ${x.player||''} — ${x.type||'حدث'} ${x.note?('— '+x.note):''}`;ev.append(i)});body.append(ev)}
+    const ar=document.createElement('div');ar.className='actions-row';const sb=document.createElement('button');sb.className='secondary-btn';sb.textContent='مشاركة';sb.onclick=()=>shareMatch(m);ar.append(sb);body.append(ar);
+    history.replaceState(null,'','#match='+encodeURIComponent(m.id));modal((league.nameAr||'تفاصيل المباراة'),body);
+  }
+  function shareMatch(m){const home=getTeam(m.homeTeamId),away=getTeam(m.awayTeamId),league=getLeague(m.leagueId);const text=`${league?.nameAr||''}\n${home?.nameAr||''} × ${away?.nameAr||''}\n${statusText(m)}${m.status==='scheduled'?' — '+formatDate(m.kickoff)+' '+formatTime(m.kickoff):' — '+(m.homeScore??'-')+' : '+(m.awayScore??'-')}`;const url=new URL(location.href);url.hash='match='+encodeURIComponent(m.id);if(navigator.share){navigator.share({title:'GOAL',text,url:url.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text+'\n'+url.href);toast('تم نسخ نص المشاركة والرابط')}else{toast(text)}}
+  function openSearch(){const p=$('#searchPanel');p.hidden=false;$('#searchInput').focus()}
+  function search(q){
+    const root=$('#searchResults');root.replaceChildren();if(!q.trim()){root.textContent='ابدأ بالكتابة للبحث';return}
+    const norm=s=>s.normalize('NFD').replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').toLowerCase();
+    const n=norm(q);let count=0;
+    const items=[...data.teams.map(t=>({label:t.nameAr,type:'فريق',data:t})),...data.leagues.map(l=>({label:l.nameAr,type:'بطولة',data:l}))];
+    data.matches.forEach(m=>{const h=getTeam(m.homeTeamId),a=getTeam(m.awayTeamId);items.push({label:(h?.nameAr||'')+' × '+(a?.nameAr||''),type:'مباراة',data:m})});
+    items.filter(x=>norm(x.label).includes(n)||(x.data.country&&norm(x.data.country).includes(n))).slice(0,30).forEach(x=>{const r=document.createElement('div');r.className='search-result';r.textContent=x.type+' — '+x.label;r.onclick=()=>{if(x.type==='مباراة')openMatch(x.data);else $('#searchPanel').hidden=true};root.append(r);count++});
+    if(!count){const e=document.createElement('div');e.className='empty';e.textContent='لا توجد نتائج بحث';root.append(e)}
+  }
+  function markDirty(next,message){draft.push({action:message,data:next});saveJSON(LOCAL.draft,draft);updateDraftBar()}
+  function updateDraftBar(){const bar=$('#draftBar');bar.classList.toggle('show',draft.length>0);$('#draftCount').textContent=draft.length+' تعديلات'}
+  function cancelDraft(){draft=[];saveJSON(LOCAL.draft,[]);data=structuredClone(baseData);updateDraftBar();renderAll();toast('تم إلغاء المسودة')}
+  function undoDraft(){if(!draft.length)return;draft.pop();saveJSON(LOCAL.draft,draft);if(draft.length===0)data=structuredClone(baseData);else{data=structuredClone(baseData);draft.forEach(x=>applyDraftAction(x,false))}updateDraftBar();renderAll();toast('تم التراجع عن آخر تعديل')}
+  function applyDraftAction(x,save){
+    if(save)return;
+    if(x.replace){data=structuredClone(x.replace);return}
+    if(x.deleteId){data.matches=data.matches.filter(m=>m.id!==x.deleteId);return}
+    if(x.add){data.matches.push(structuredClone(x.add));return}
+    if(x.matchId&&x.changes){
+      const m=data.matches.find(v=>v.id===x.matchId);
+      if(m)Object.assign(m,x.changes);
+    }
+  }
+  function quickScore(m,side,delta){const field=side==='home'?'homeScore':'awayScore';const old=Number(m[field]??0);const next=Math.max(0,old+delta);markDraftMatch(m,{[field]:next});toast('تم تحديث النتيجة في المسودة')}
+  function setMatchStatus(m,status){let changes={status};if(status==='live-first')changes.minute=changes.minute??1;if(status==='ended')changes.minute=90;if(status==='live-second')changes.minute=46;markDraftMatch(m,changes)}
+  function markDraftMatch(m,changes){draft.push({action:'تعديل مباراة '+m.id,matchId:m.id,changes});saveJSON(LOCAL.draft,draft);Object.assign(m,changes);m.updatedAt=new Date().toISOString();updateDraftBar();renderMatches()}
+  function deleteMatch(m){openConfirm('حذف المباراة؟','سيتم حذف المباراة من المسودة فقط حتى تنشر التغييرات.',()=>{draft.push({action:'حذف مباراة '+m.id,deleteId:m.id});saveJSON(LOCAL.draft,draft);data.matches=data.matches.filter(x=>x.id!==m.id);updateDraftBar();renderMatches();toast('تم الحذف من المسودة')})}
+  function openConfirm(title,msg,onYes){const body=document.createElement('div');const p=document.createElement('p');p.textContent=msg;const ar=document.createElement('div');ar.className='actions-row';const no=document.createElement('button');no.className='secondary-btn';no.textContent='إلغاء';no.onclick=closeModal;const yes=document.createElement('button');yes.className='danger-btn';yes.textContent='تأكيد';yes.onclick=()=>{closeModal();onYes()};ar.append(no,yes);body.append(p,ar);modal(title,body)}
+  function openMatchForm(existing=null){
+    const m=existing?structuredClone(existing):{id:uid('match'),leagueId:data.leagues[0]?.id||'',homeTeamId:'',awayTeamId:'',round:'',kickoff:new Date().toISOString(),status:'scheduled',homeScore:null,awayScore:null,minute:null,stoppageTime:null,homePenalties:null,awayPenalties:null,stadium:'',channelIds:[],commentator:'',featured:false,notes:'',events:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+    const body=document.createElement('div');body.className='form-grid';
+    function field(name,label,type='text',value='',opts=null){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;let i;if(opts){i=document.createElement('select');opts.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;if(String(o.value)===String(value))op.selected=true;i.append(op)})}else{i=document.createElement(type==='textarea'?'textarea':'input');i.type=type;i.value=value};i.name=name;i.id='fm-'+name;f.append(l,i);body.append(f);return i}
+    field('league','البطولة','',m.leagueId,data.leagues.map(l=>({value:l.id,label:l.nameAr})));const teams=field('home','الفريق الأول','',m.homeTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);const away=field('away','الفريق الثاني','',m.awayTeamId,[{value:'',label:'اختر فريقًا'},...data.teams.map(t=>({value:t.id,label:t.nameAr}))]);
+    const dateTime=new Date(m.kickoff);const date=riyadhDate(dateTime);const time=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(dateTime);
+    field('round','الجولة','text',m.round||'');field('date','التاريخ','date',date);field('time','الوقت','time',time);
+    field('status','الحالة','',m.status,[['scheduled','لم تبدأ'],['live-first','مباشر – الشوط الأول'],['live-break','استراحة'],['live-second','مباشر – الشوط الثاني'],['extra-time','وقت إضافي'],['penalties','ركلات ترجيح'],['ended','انتهت'],['postponed','مؤجلة'],['cancelled','ملغاة'],['paused','متوقفة']].map(x=>({value:x[0],label:x[1]})));
+    field('homeScore','نتيجة الفريق الأول','number',m.homeScore??'');field('awayScore','نتيجة الفريق الثاني','number',m.awayScore??'');
+    field('stadium','الملعب','text',m.stadium||'');field('commentator','المعلق','text',m.commentator||'');field('notes','ملاحظات','textarea',m.notes||'').className='field full';
+    const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const cancel=document.createElement('button');cancel.className='secondary-btn';cancel.textContent='إلغاء';cancel.onclick=closeModal;const save=document.createElement('button');save.className='primary-btn';save.textContent='حفظ في المسودة';save.onclick=()=>saveMatchForm(m,body);ar.append(cancel,save);body.append(ar);
+    const full=document.createElement('div');full.append(body);modal(existing?'تعديل المباراة':'إضافة مباراة',full)
+  }
+  function saveMatchForm(old,body){
+    const v=n=>$('#fm-'+n,body)?.value??'';const h=v('home'),a=v('away');if(!h||!a||h===a){toast('اختر فريقين مختلفين');return}const hs=v('homeScore'),as=v('awayScore');
+    const kickoff=new Date(v('date')+'T'+v('time')+':00').toISOString();
+    const changes={leagueId:v('league'),round:v('round'),homeTeamId:h,awayTeamId:a,kickoff,status:v('status'),homeScore:hs===''?null:Number(hs),awayScore:as===''?null:Number(as),stadium:v('stadium'),commentator:v('commentator'),notes:v('notes'),updatedAt:new Date().toISOString()};
+    if(!hs&&!as&&['scheduled','postponed','cancelled'].includes(v('status')))changes.homeScore=changes.awayScore=null;
+    const idx=data.matches.findIndex(x=>x.id===old.id);if(idx>=0){data.matches[idx]={...old,...changes}}else data.matches.push({...old,...changes});
+    draft.push({action:'حفظ مباراة '+old.id,matchId:old.id,changes:{...changes}});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تم الحفظ في المسودة')
+  }
+  function openAdmin(){
+    if(admin){openAdminShell();return}
+    const stored=loadJSON(LOCAL.admin,null);const body=document.createElement('div');
+    if(stored){const p=document.createElement('div');p.className='field';const l=document.createElement('label');l.textContent='كلمة المرور';const i=document.createElement('input');i.type='password';i.autocomplete='current-password';p.append(l,i);const ar=document.createElement('div');ar.className='actions-row';const unlock=document.createElement('button');unlock.className='primary-btn';unlock.textContent='فتح لوحة الإدارة';unlock.onclick=()=>unlockAdmin(i.value);ar.append(unlock);body.append(p,ar)}else{
+      [['github','GitHub Fine-grained Token','password'],['password','كلمة المرور','password'],['password2','تأكيد كلمة المرور','password']].forEach(([name,label,type])=>{const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type=type;i.name=name;i.autocomplete='new-password';f.append(l,i);body.append(f)});
+      const ar=document.createElement('div');ar.className='actions-row';const setup=document.createElement('button');setup.className='primary-btn';setup.textContent='تشفير وحفظ إعداد الإدارة';setup.onclick=()=>setupAdmin(body);ar.append(setup);body.append(ar)
+    }
+    modal('دخول الإدارة',body)
+  }
+  async function setupAdmin(body){
+    const tokenInput=$('[name=github]',body),p1=$('[name=password]',body),p2=$('[name=password2]',body);
+    if(!tokenInput.value||p1.value.length<6||p1.value!==p2.value){toast('تحقق من كلمة المرور والطول');return}
+    try{
+      await validateToken(tokenInput.value);
+      const rawToken=tokenInput.value;
+      const enc=await encryptLocal(rawToken,p1.value);
+      saveJSON(LOCAL.admin,enc);
+      token=rawToken;
+      tokenInput.value='';p1.value='';p2.value='';
+      admin=true;closeModal();openAdminShell();resetInactivity();
+    }catch(e){toast('تعذر التحقق من Token أو صلاحية المستودع')}
+  }
+  async function unlockAdmin(password){const enc=loadJSON(LOCAL.admin,null);if(!enc){toast('لا توجد إعدادات محلية');return}try{token=await decryptLocal(enc,password);await validateToken(token);admin=true;closeModal();openAdminShell();resetInactivity();toast('تم فتح وضع الإدارة')}catch(e){toast('كلمة مرور خاطئة أو صلاحية منتهية')}}
+  async function validateToken(t){const s=data.settings||{};const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(s.githubOwner||'jufain4700')}/${encodeURIComponent(s.githubRepository||'goal')}`,{headers:{Authorization:'Bearer '+t,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok){throw new Error('GitHub token invalid')}}
+  async function encryptLocal(text,password){const enc=new TextEncoder();const salt=crypto.getRandomValues(new Uint8Array(16));const iv=crypto.getRandomValues(new Uint8Array(12));const kb=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},kb,{name:'AES-GCM',length:256},false,['encrypt']);const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(text));return{v:1,salt:b64(salt),iv:b64(iv),cipher:b64(new Uint8Array(cipher))}}
+  async function decryptLocal(obj,password){const dec=new TextDecoder(),enc=new TextEncoder();const salt=b64d(obj.salt),iv=b64d(obj.iv),cipher=b64d(obj.cipher);const kb=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},kb,{name:'AES-GCM',length:256},false,['decrypt']);return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,cipher))}
+  function b64(a){let s='';a.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+  function b64d(s){const a=atob(s),out=new Uint8Array(a.length);for(let i=0;i<a.length;i++)out[i]=a.charCodeAt(i);return out}
+  function resetInactivity(){clearTimeout(inactivityTimer);inactivityTimer=setTimeout(()=>logout(),15*60*1000)}
+  function logout(){token='';admin=false;closeModal();renderMatches();toast('تم تسجيل الخروج وإغلاق وضع الإدارة')}
+  function openAdminShell(){
+    const body=document.createElement('div');body.className='admin-shell';
+    const nav=document.createElement('nav');nav.className='admin-nav';const content=document.createElement('div');content.className='admin-content';
+    [['overview','النظرة العامة'],['matches','المباريات'],['bulk','الإضافة الجماعية'],['teams','الفرق'],['leagues','البطولات'],['channels','القنوات'],['events','الأحداث'],['settings','الإعدادات'],['backup','النسخ الاحتياطي']].forEach(([key,label])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{ $$('.admin-nav button',body).forEach(x=>x.classList.remove('active'));b.classList.add('active');renderAdminSection(key,content)};nav.append(b)});
+    body.append(nav,content);modal('لوحة الإدارة',body);nav.querySelector('button').click();
+  }
+  function renderAdminSection(key,c){
+    c.replaceChildren();
+    if(key==='overview')renderOverview(c);
+    else if(key==='matches'){const ar=document.createElement('div');ar.className='actions-row';const add=document.createElement('button');add.className='primary-btn';add.textContent='إضافة مباراة';add.onclick=()=>openMatchForm();ar.append(add);c.append(ar);c.append(renderMatchTable())}
+    else if(key==='bulk')renderBulk(c);
+    else if(key==='teams')renderSimpleCrud(c,'teams');
+    else if(key==='leagues')renderSimpleCrud(c,'leagues');
+    else if(key==='channels')renderSimpleCrud(c,'channels');
+    else if(key==='events')renderEvents(c);
+    else if(key==='settings')renderSettings(c);
+    else if(key==='backup')renderBackup(c);
+  }
+  function renderOverview(c){const today=riyadhDate(new Date()),ms=data.matches;const stats=[['مباريات اليوم',ms.filter(m=>riyadhParts(m.kickoff)===today).length],['القادمة',ms.filter(m=>m.status==='scheduled').length],['مباشرة',ms.filter(liveStatus).length],['منتهية',ms.filter(m=>m.status==='ended').length],['الفرق',data.teams.length],['البطولات',data.leagues.length],['تعديلات المسودة',draft.length],['الاتصال','غير مباشر']];
+    const g=document.createElement('div');g.className='stat-grid';stats.forEach(([k,v])=>{const i=document.createElement('div');i.className='stat-card';const s=document.createElement('small');s.textContent=k;const t=document.createElement('strong');t.textContent=v;i.append(s,t);g.append(i)});c.append(g)}
+  function renderMatchTable(){const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table');table.className='admin-table';const tr=document.createElement('tr');['المباراة','الحالة','التاريخ','إجراء'].forEach(x=>{const th=document.createElement('th');th.textContent=x;tr.append(th)});table.append(tr);data.matches.forEach(m=>{const r=document.createElement('tr'),h=getTeam(m.homeTeamId),a=getTeam(m.awayTeamId);[h?.nameAr+' × '+a?.nameAr,statusText(m),formatDate(m.kickoff)].forEach(v=>{const td=document.createElement('td');td.text=v;r.append(td)});const td=document.createElement('td');const ed=document.createElement('button');ed.className='secondary-btn';ed.textContent='تعديل';ed.onclick=()=>openMatchForm(m);td.append(ed);r.append(td);table.append(r)});wrap.append(table);return wrap}
+  function renderBulk(c){const p=document.createElement('p');p.textContent='يمكنك لصق JSON أو CSV ثم معاينة الصفوف قبل الحفظ في المسودة.';const ta=document.createElement('textarea');ta.style.cssText='width:100%;min-height:130px;border-radius:12px;padding:10px';ta.placeholder='الصق JSON أو CSV هنا';const ar=document.createElement('div');ar.className='actions-row';const imp=document.createElement('button');imp.className='primary-btn';imp.textContent='معاينة واعتماد';imp.onclick=()=>bulkImport(ta.value);ar.append(imp);c.append(p,ta,ar)}
+  function bulkImport(text){
+    try{
+      let rows;
+      if(text.trim().startsWith('[')){
+        rows=JSON.parse(text);
+      }else{
+        const lines=text.trim().split(/\r?\n/).filter(Boolean);
+        if(lines.length<2)return toast('أضف صفًا واحدًا على الأقل');
+        const headers=lines.shift().split(',').map(h=>h.trim());
+        rows=lines.map(line=>{
+          const vals=line.split(',').map(v=>v.trim());
+          const o={};
+          headers.forEach((h,i)=>o[h]=vals[i]||'');
+          return o;
+        });
+      }
+      if(!Array.isArray(rows))throw Error();
+      let added=0;
+      rows.forEach(r=>{
+        const league=data.leagues.find(l=>l.nameAr===r.league||l.id===r.leagueId||l.id===r.league);
+        const home=data.teams.find(t=>t.nameAr===r.home||t.id===r.homeTeamId||t.id===r.home);
+        const away=data.teams.find(t=>t.nameAr===r.away||t.id===r.awayTeamId||t.id===r.away);
+        if(!league||!home||!away||home.id===away.id)return;
+        const iso=(r.kickoff&&new Date(r.kickoff).toISOString())||(r.date&&r.time?new Date(r.date+'T'+r.time+':00').toISOString():null);
+        if(!iso)return;
+        const m={id:uid('match'),leagueId:league.id,homeTeamId:home.id,awayTeamId:away.id,round:r.round||'',kickoff:iso,status:r.status||'scheduled',homeScore:null,awayScore:null,minute:null,stoppageTime:null,homePenalties:null,awayPenalties:null,stadium:r.stadium||'',channelIds:[],commentator:r.commentator||'',featured:false,notes:r.notes||'',events:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+        if(data.matches.some(x=>x.leagueId===m.leagueId&&x.homeTeamId===m.homeTeamId&&x.awayTeamId===m.awayTeamId&&x.kickoff===m.kickoff))return;
+        data.matches.push(m);
+        draft.push({action:'إضافة جماعية '+m.id,matchId:m.id,changes:null,add:m});
+        added++;
+      });
+      saveJSON(LOCAL.draft,draft);updateDraftBar();renderMatches();
+      toast('تمت معاينة واعتماد '+added+' مباراة في المسودة');
+    }catch(e){toast('تعذر قراءة البيانات — تحقق من JSON أو CSV')}
+  }
+  function renderSimpleCrud(c,key){
+    const ar=document.createElement('div');ar.className='actions-row';const add=document.createElement('button');add.className='primary-btn';add.textContent='إضافة';add.onclick=()=>openSimpleForm(key,null);ar.append(add);c.append(ar);
+    const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table');table.className='admin-table';const tr=document.createElement('tr');['الاسم','إجراء'].forEach(x=>{const th=document.createElement('th');th.textContent=x;tr.append(th)});table.append(tr);
+    data[key].forEach(x=>{const r=document.createElement('tr');[key==='channels'?x.name:(x.nameAr||x.name||x.id)].forEach(v=>{const td=document.createElement('td');td.textContent=v;r.append(td)});const td=document.createElement('td');const ed=document.createElement('button');ed.className='secondary-btn';ed.textContent='تعديل';ed.onclick=()=>openSimpleForm(key,x);td.append(ed);r.append(td);table.append(r)});wrap.append(table);c.append(wrap)
+  }
+  function openSimpleForm(key,existing){
+    const body=document.createElement('div');body.className='form-grid';
+    function inp(name,label,value){const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.name=name;i.value=value||'';f.append(l,i);body.append(f)}
+    if(key==='teams'){['nameAr','nameEn','shortName','country','logo'].forEach(n=>inp(n,({'nameAr':'الاسم بالعربية','nameEn':'الاسم بالإنجليزية','shortName':'الاسم المختصر','country':'الدولة','logo':'رابط الشعار'})[n],existing?.[n]))}
+    else if(key==='leagues'){['nameAr','nameEn','country','logo','season','priority'].forEach(n=>inp(n,({'nameAr':'الاسم بالعربية','nameEn':'الاسم بالإنجليزية','country':'الدولة','logo':'رابط الشعار','season':'الموسم','priority':'الأولوية'})[n],existing?.[n]))}
+    else inp('name','اسم القناة',existing?.name);
+    const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const save=document.createElement('button');save.className='primary-btn';save.textContent='حفظ';save.onclick=()=>{const obj=existing?structuredClone(existing):{};$$('input',body).forEach(i=>obj[i.name]=i.name==='priority'?Number(i.value):i.value);if(!existing){obj.id=uid(key==='teams'?'team':key==='leagues'?'league':'channel');if(key==='teams'){obj.leagueIds=[];obj.colors=[]}if(key==='leagues'){obj.active=true;obj.teams=[]}data[key].push(obj)}else{const i=data[key].findIndex(x=>x.id===existing.id);data[key][i]=obj}draft.push({action:'تعديل قائمة '+key});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderAll();toast('تم الحفظ في المسودة')};ar.append(save);body.append(ar);modal(existing?'تعديل':'إضافة',body)
+  }
+  function renderEvents(c){const sel=document.createElement('select');data.matches.forEach(m=>{const o=document.createElement('option');o.value=m.id;o.textContent=(getTeam(m.homeTeamId)?.nameAr||'')+' × '+(getTeam(m.awayTeamId)?.nameAr||'');sel.append(o)});const ar=document.createElement('div');ar.className='actions-row';const add=document.createElement('button');add.className='primary-btn';add.textContent='إضافة حدث';add.onclick=()=>openEventForm(sel.value);ar.append(add);c.append(sel,ar)}
+  function openEventForm(matchId){const body=document.createElement('div');body.className='form-grid';[['minute','الدقيقة','number'],['stoppage','الوقت بدل الضائع','number'],['player','اسم اللاعب','text'],['note','ملاحظات','textarea']].forEach(([name,label,type])=>{const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent=label;const i=document.createElement(type==='textarea'?'textarea':'input');i.type=type;i.name=name;f.append(l,i);body.append(f)});const types=['هدف','هدف عكسي','بطاقة صفراء','بطاقة حمراء','تبديل','ركلة جزاء','ركلة جزاء ضائعة','إلغاء هدف','حدث آخر'];const f=document.createElement('div');f.className='field';const l=document.createElement('label');l.textContent='النوع';const s=document.createElement('select');types.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.append(o)});f.append(l,s);body.append(f);const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const sv=document.createElement('button');sv.className='primary-btn';sv.textContent='حفظ';sv.onclick=()=>{const m=data.matches.find(x=>x.id===matchId);if(!m)return;m.events=m.events||[];m.events.push({minute:Number($('[name=minute]',body).value||0),stoppage:Number($('[name=stoppage]',body).value||0),player:$('[name=player]',body).value,type:s.value,note:$('[name=note]',body).value});draft.push({action:'إضافة حدث '+matchId});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();renderMatches();toast('تمت إضافة الحدث للمسودة')};ar.append(sv);body.append(ar);modal('إضافة حدث',body)}
+  function renderSettings(c){const s=data.settings||{};const body=document.createElement('div');body.className='form-grid';[['siteName','اسم الموقع',s.siteName],['primaryColor','اللون الأساسي',s.primaryColor],['pollIntervalNormal','فترة التحديث العادية',s.pollIntervalNormal],['optionalMessage','رسالة الموقع',s.optionalMessage||'']].forEach(([n,l,v])=>{const f=document.createElement('div');f.className='field';const lb=document.createElement('label');lb.textContent=l;const i=document.createElement(n==='optionalMessage'?'textarea':'input');i.name=n;i.value=v||'';if(n==='primaryColor')i.type='color';if(n==='pollIntervalNormal')i.type='number';f.append(lb,i);body.append(f)});const ar=document.createElement('div');ar.className='actions-row';ar.style.gridColumn='1/-1';const sv=document.createElement('button');sv.className='primary-btn';sv.textContent='حفظ';sv.onclick=()=>{$$('input,textarea',body).forEach(i=>data.settings[i.name]=i.name==='pollIntervalNormal'?Number(i.value):i.value);draft.push({action:'تعديل إعدادات الموقع'});saveJSON(LOCAL.draft,draft);updateDraftBar();closeModal();toast('تم حفظ إعدادات الموقع في المسودة')};ar.append(sv);body.append(ar);c.append(body)}
+  function renderBackup(c){const ar=document.createElement('div');ar.className='actions-row';const dl=document.createElement('button');dl.className='secondary-btn';dl.textContent='تنزيل data.json';dl.onclick=downloadBackup;const up=document.createElement('button');up.className='secondary-btn';up.textContent='استيراد نسخة';up.onclick=()=>importBackup(c);ar.append(dl,up);c.append(ar);const rm=document.createElement('button');rm.className='danger-btn';rm.textContent='حذف بيانات الإدارة من هذا الجهاز';rm.onclick=()=>openConfirm('حذف بيانات الإدارة؟','ستحذف إعداد التشفير محليًا.',()=>{localStorage.removeItem(LOCAL.admin);token='';admin=false;closeModal();toast('تم حذف بيانات الإدارة')});c.append(rm)}
+  function downloadBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  function importBackup(c){const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{const next=JSON.parse(await input.files[0].text());if(!validData(next))throw Error();openConfirm('استبدال البيانات؟','سيتم استبدال بيانات الموقع ببيانات النسخة الاحتياطية في المسودة فقط.',()=>{draft.push({action:'استيراد نسخة احتياطية',replace:next});data=next;saveJSON(LOCAL.draft,draft);updateDraftBar();renderAll();toast('تم اعتماد النسخة الاحتياطية في المسودة')})}catch{toast('ملف النسخة غير صالح')};};input.click()}
+  async function publishDraft(){
+    if(!draft.length){toast('لا توجد تعديلات للنشر');return}
+    if(!token){toast('يجب فتح جلسة الإدارة أولًا');openAdmin();return}
+    let publishing=document.createElement('div');publishing.textContent='جارٍ النشر...';toast('جارٍ النشر');
+    const s=data.settings||{},owner=s.githubOwner||'jufain4700',repo=s.githubRepository||'goal',branch=s.githubBranch||'main',path=s.githubDataPath||'data.json';
+    try{
+      const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+      const get=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}?ref=${encodeURIComponent(branch)}`,{headers,cache:'no-store'});if(!get.ok)throw new Error('تعذر قراءة ملف GitHub');
+      const remote=await get.json();const bytes=new TextEncoder().encode(JSON.stringify(data,null,2));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));
+      const body={message:'Update GOAL match data',content:btoa(binary),sha:remote.sha,branch};
+      const put=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(path)}`,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!put.ok){const err=await put.json().catch(()=>({}));throw new Error(put.status===409?'تعارض SHA':err.message||'تعذر النشر')}
+      baseData=structuredClone(data);draft=[];saveJSON(LOCAL.draft,[]);saveJSON(LOCAL.fallback,data);updateDraftBar();toast('تم النشر إلى GitHub بنجاح');
+    }catch(e){toast(e.message.includes('تعارض')?e.message:'تعذر النشر: '+e.message)}
+  }
+  function previewDraft(){modal('معاينة المسودة',document.createTextNode(draft.map(x=>x.action).join('\n')))}
+  function schedulePolling(){clearInterval(pollingTimer);const live=matchesForSelected().some(liveStatus);const interval=(live?(data.settings.pollIntervalLive||30):(data.settings.pollIntervalNormal||120))*1000;if(document.hidden)return;pollingTimer=setInterval(()=>loadData(true),interval)}
+  function setupEvents(){
+    $('#themeBtn').onclick=()=>{const cur=localStorage.getItem(LOCAL.theme)||'auto';setTheme(cur==='auto'?'light':cur==='light'?'dark':'auto');renderAll()};
+    $('#calendarBtn').onclick=()=>{const i=document.createElement('input');i.type='date';i.value=selectedDate;i.onchange=()=>{selectedDate=riyadhDate(new Date(i.value+'T12:00:00'));renderAll()};i.click()};
+    $('#searchBtn').onclick=openSearch;$('#searchInput').oninput=e=>search(e.target.value);$('#searchPanel').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.hidden=true};
+    $('#refreshBtn').onclick=()=>loadData(true);$('#adminBtn').onclick=openAdmin;$('#previewDraft').onclick=previewDraft;$('#publishDraft').onclick=publishDraft;$('#draftBar').querySelector('#draftCount').onclick=undoDraft;
+    $$('#filters button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderMatches();refreshFilters()});
+    $('#navMatches').onclick=()=>scrollTo({top:0,behavior:'smooth'});$('#navFavorites').onclick=()=>{filter='favorite';renderMatches();refreshFilters();scrollTo({top:0,behavior:'smooth'})};$('#navLeagues').onclick=()=>{document.querySelector('.sidebar')?.classList.toggle('open')};
+    $('#modalBackdrop').onclick=e=>{if(e.target===e.currentTarget)closeModal()};
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();resetInactivity()});window.addEventListener('pointerdown',resetInactivity);window.addEventListener('online',()=>{toast('عاد الاتصال');$('#offlineNotice').classList.remove('show');loadData(true)});window.addEventListener('offline',()=>$('#offlineNotice').classList.add('show'));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(pollingTimer);else{loadData(true)}});
+    let sx=0;$('#dateStrip').addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});$('#dateStrip').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>45){const d=new Date(selectedDate+'T12:00:00');d.setDate(d.getDate()+ (dx<0?-1:1));selectedDate=riyadhDate(d);renderAll()}},{passive:true});
+  }
+  async function init(){
+    setTheme(localStorage.getItem(LOCAL.theme)||'auto');setupEvents();draft=loadJSON(LOCAL.draft,[]);updateDraftBar();
+    const hash=location.hash.match(/^#match=(.+)$/);await loadData();
+    if(hash){const m=data.matches.find(x=>x.id===decodeURIComponent(hash[1]));if(m)openMatch(m)}
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+  init();
+  </script>
+</body>
+</html>
