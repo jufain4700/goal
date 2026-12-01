@@ -20,39 +20,377 @@
     "githubDataPath": "data.json"
   },
   "leagues": [
-    {"id":"saudi-roshn","nameAr":"دوري روشن السعودي","nameEn":"Saudi Pro League","country":"السعودية","logo":"","season":"2026-2027","priority":1,"teams":[],"active":true},
-    {"id":"ucl","nameAr":"دوري أبطال أوروبا","nameEn":"UEFA Champions League","country":"أوروبا","logo":"","season":"2026-2027","priority":2,"teams":[],"active":true},
-    {"id":"epl","nameAr":"الدوري الإنجليزي الممتاز","nameEn":"Premier League","country":"إنجلترا","logo":"","season":"2026-2027","priority":3,"teams":[],"active":true},
-    {"id":"laliga","nameAr":"الدوري الإسباني","nameEn":"La Liga","country":"إسبانيا","logo":"","season":"2026-2027","priority":4,"teams":[],"active":true},
-    {"id":"seriea","nameAr":"الدوري الإيطالي","nameEn":"Serie A","country":"إيطاليا","logo":"","season":"2026-2027","priority":5,"teams":[],"active":true},
-    {"id":"bundesliga","nameAr":"الدوري الألماني","nameEn":"Bundesliga","country":"ألمانيا","logo":"","season":"2026-2027","priority":6,"teams":[],"active":true},
-    {"id":"ligue1","nameAr":"الدوري الفرنسي","nameEn":"Ligue 1","country":"فرنسا","logo":"","season":"2026-2027","priority":7,"teams":[],"active":true},
-    {"id":"egypt-premier","nameAr":"الدوري المصري","nameEn":"Egyptian Premier League","country":"مصر","logo":"","season":"2026-2027","priority":8,"teams":[],"active":true},
-    {"id":"botola","nameAr":"الدوري المغربي","nameEn":"Botola Pro","country":"المغرب","logo":"","season":"2026-2027","priority":9,"teams":[],"active":true},
-    {"id":"king-cup","nameAr":"كأس خادم الحرمين الشريفين","nameEn":"King Cup","country":"السعودية","logo":"","season":"2026-2027","priority":10,"teams":[],"active":true},
-    {"id":"saudi-super","nameAr":"كأس السوبر السعودي","nameEn":"Saudi Super Cup","country":"السعودية","logo":"","season":"2026","priority":11,"teams":[],"active":true},
-    {"id":"acl-elite","nameAr":"دوري أبطال آسيا للنخبة","nameEn":"AFC Champions League Elite","country":"آسيا","logo":"","season":"2026-2027","priority":12,"teams":[],"active":true},
-    {"id":"world-cup","nameAr":"كأس العالم","nameEn":"FIFA World Cup","country":"العالم","logo":"","season":"2026","priority":13,"teams":[],"active":true},
-    {"id":"afc-asian-cup","nameAr":"كأس آسيا","nameEn":"AFC Asian Cup","country":"آسيا","logo":"","season":"2027","priority":14,"teams":[],"active":true},
-    {"id":"gulf-cup","nameAr":"كأس الخليج","nameEn":"Arabian Gulf Cup","country":"الخليج","logo":"","season":"2026","priority":15,"teams":[],"active":true}
+    {
+      "id": "saudi-roshn",
+      "nameAr": "دوري روشن السعودي",
+      "nameEn": "Saudi Pro League",
+      "country": "السعودية",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 1,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "ucl",
+      "nameAr": "دوري أبطال أوروبا",
+      "nameEn": "UEFA Champions League",
+      "country": "أوروبا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 2,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "epl",
+      "nameAr": "الدوري الإنجليزي الممتاز",
+      "nameEn": "Premier League",
+      "country": "إنجلترا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 3,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "laliga",
+      "nameAr": "الدوري الإسباني",
+      "nameEn": "La Liga",
+      "country": "إسبانيا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 4,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "seriea",
+      "nameAr": "الدوري الإيطالي",
+      "nameEn": "Serie A",
+      "country": "إيطاليا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 5,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "bundesliga",
+      "nameAr": "الدوري الألماني",
+      "nameEn": "Bundesliga",
+      "country": "ألمانيا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 6,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "ligue1",
+      "nameAr": "الدوري الفرنسي",
+      "nameEn": "Ligue 1",
+      "country": "فرنسا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 7,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "egypt-premier",
+      "nameAr": "الدوري المصري",
+      "nameEn": "Egyptian Premier League",
+      "country": "مصر",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 8,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "botola",
+      "nameAr": "الدوري المغربي",
+      "nameEn": "Botola Pro",
+      "country": "المغرب",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 9,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "king-cup",
+      "nameAr": "كأس خادم الحرمين الشريفين",
+      "nameEn": "King Cup",
+      "country": "السعودية",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 10,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "saudi-super",
+      "nameAr": "كأس السوبر السعودي",
+      "nameEn": "Saudi Super Cup",
+      "country": "السعودية",
+      "logo": "",
+      "season": "2026",
+      "priority": 11,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "acl-elite",
+      "nameAr": "دوري أبطال آسيا للنخبة",
+      "nameEn": "AFC Champions League Elite",
+      "country": "آسيا",
+      "logo": "",
+      "season": "2026-2027",
+      "priority": 12,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "world-cup",
+      "nameAr": "كأس العالم",
+      "nameEn": "FIFA World Cup",
+      "country": "العالم",
+      "logo": "",
+      "season": "2026",
+      "priority": 13,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "afc-asian-cup",
+      "nameAr": "كأس آسيا",
+      "nameEn": "AFC Asian Cup",
+      "country": "آسيا",
+      "logo": "",
+      "season": "2027",
+      "priority": 14,
+      "teams": [],
+      "active": true
+    },
+    {
+      "id": "gulf-cup",
+      "nameAr": "كأس الخليج",
+      "nameEn": "Arabian Gulf Cup",
+      "country": "الخليج",
+      "logo": "",
+      "season": "2026",
+      "priority": 15,
+      "teams": [],
+      "active": true
+    }
   ],
   "teams": [
-    {"id":"al-hilal","nameAr":"الهلال","nameEn":"Al Hilal","shortName":"الهلال","country":"السعودية","logo":"","leagueIds":["saudi-roshn","acl-elite","king-cup","saudi-super"],"colors":["#047857","#FFFFFF"]},
-    {"id":"al-nassr","nameAr":"النصر","nameEn":"Al Nassr","shortName":"النصر","country":"السعودية","logo":"","leagueIds":["saudi-roshn","acl-elite","king-cup","saudi-super"],"colors":["#FACC15","#FFFFFF"]},
-    {"id":"al-ahli","nameAr":"الأهلي","nameEn":"Al Ahli","shortName":"الأهلي","country":"السعودية","logo":"","leagueIds":["saudi-roshn","acl-elite","king-cup","saudi-super"],"colors":["#10B981","#FFFFFF"]},
-    {"id":"ittihad","nameAr":"الاتحاد","nameEn":"Al Ittihad","shortName":"الاتحاد","country":"السعودية","logo":"","leagueIds":["saudi-roshn","acl-elite","king-cup","saudi-super"],"colors":["#FACC15","#111827"]},
-    {"id":"madrid","nameAr":"ريال مدريد","nameEn":"Real Madrid","shortName":"ريال مدريد","country":"إسبانيا","logo":"","leagueIds":["laliga","ucl"],"colors":["#FFFFFF","#111827"]},
-    {"id":"barcelona","nameAr":"برشلونة","nameEn":"FC Barcelona","shortName":"برشلونة","country":"إسبانيا","logo":"","leagueIds":["laliga","ucl"],"colors":["#A50044","#004D98"]},
-    {"id":"arsenal","nameAr":"آرسنال","nameEn":"Arsenal","shortName":"آرسنال","country":"إنجلترا","logo":"","leagueIds":["epl","ucl"],"colors":["#EF4444","#FFFFFF"]},
-    {"id":"city","nameAr":"مانشستر سيتي","nameEn":"Manchester City","shortName":"مانشستر سيتي","country":"إنجلترا","logo":"","leagueIds":["epl","ucl"],"colors":["#38BDF8","#FFFFFF"]},
-    {"id":"bayern","nameAr":"بايرن ميونخ","nameEn":"Bayern Munich","shortName":"بايرن","country":"ألمانيا","logo":"","leagueIds":["bundesliga","ucl"],"colors":["#DC2626","#FFFFFF"]},
-    {"id":"inter","nameAr":"إنتر ميلان","nameEn":"Inter Milan","shortName":"إنتر","country":"إيطاليا","logo":"","leagueIds":["seriea","ucl"],"colors":["#1D4ED8","#111827"]},
-    {"id":"psg","nameAr":"باريس سان جيرمان","nameEn":"Paris Saint-Germain","shortName":"باريس","country":"فرنسا","logo":"","leagueIds":["ligue1","ucl"],"colors":["#1D4ED8","#EF4444"]}
+    {
+      "id": "al-hilal",
+      "nameAr": "الهلال",
+      "nameEn": "Al Hilal",
+      "shortName": "الهلال",
+      "country": "السعودية",
+      "logo": "",
+      "leagueIds": [
+        "saudi-roshn",
+        "acl-elite",
+        "king-cup",
+        "saudi-super"
+      ],
+      "colors": [
+        "#047857",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "al-nassr",
+      "nameAr": "النصر",
+      "nameEn": "Al Nassr",
+      "shortName": "النصر",
+      "country": "السعودية",
+      "logo": "",
+      "leagueIds": [
+        "saudi-roshn",
+        "acl-elite",
+        "king-cup",
+        "saudi-super"
+      ],
+      "colors": [
+        "#FACC15",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "al-ahli",
+      "nameAr": "الأهلي",
+      "nameEn": "Al Ahli",
+      "shortName": "الأهلي",
+      "country": "السعودية",
+      "logo": "",
+      "leagueIds": [
+        "saudi-roshn",
+        "acl-elite",
+        "king-cup",
+        "saudi-super"
+      ],
+      "colors": [
+        "#10B981",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "ittihad",
+      "nameAr": "الاتحاد",
+      "nameEn": "Al Ittihad",
+      "shortName": "الاتحاد",
+      "country": "السعودية",
+      "logo": "",
+      "leagueIds": [
+        "saudi-roshn",
+        "acl-elite",
+        "king-cup",
+        "saudi-super"
+      ],
+      "colors": [
+        "#FACC15",
+        "#111827"
+      ]
+    },
+    {
+      "id": "madrid",
+      "nameAr": "ريال مدريد",
+      "nameEn": "Real Madrid",
+      "shortName": "ريال مدريد",
+      "country": "إسبانيا",
+      "logo": "",
+      "leagueIds": [
+        "laliga",
+        "ucl"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#111827"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "nameAr": "برشلونة",
+      "nameEn": "FC Barcelona",
+      "shortName": "برشلونة",
+      "country": "إسبانيا",
+      "logo": "",
+      "leagueIds": [
+        "laliga",
+        "ucl"
+      ],
+      "colors": [
+        "#A50044",
+        "#004D98"
+      ]
+    },
+    {
+      "id": "arsenal",
+      "nameAr": "آرسنال",
+      "nameEn": "Arsenal",
+      "shortName": "آرسنال",
+      "country": "إنجلترا",
+      "logo": "",
+      "leagueIds": [
+        "epl",
+        "ucl"
+      ],
+      "colors": [
+        "#EF4444",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "city",
+      "nameAr": "مانشستر سيتي",
+      "nameEn": "Manchester City",
+      "shortName": "مانشستر سيتي",
+      "country": "إنجلترا",
+      "logo": "",
+      "leagueIds": [
+        "epl",
+        "ucl"
+      ],
+      "colors": [
+        "#38BDF8",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "bayern",
+      "nameAr": "بايرن ميونخ",
+      "nameEn": "Bayern Munich",
+      "shortName": "بايرن",
+      "country": "ألمانيا",
+      "logo": "",
+      "leagueIds": [
+        "bundesliga",
+        "ucl"
+      ],
+      "colors": [
+        "#DC2626",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "inter",
+      "nameAr": "إنتر ميلان",
+      "nameEn": "Inter Milan",
+      "shortName": "إنتر",
+      "country": "إيطاليا",
+      "logo": "",
+      "leagueIds": [
+        "seriea",
+        "ucl"
+      ],
+      "colors": [
+        "#1D4ED8",
+        "#111827"
+      ]
+    },
+    {
+      "id": "psg",
+      "nameAr": "باريس سان جيرمان",
+      "nameEn": "Paris Saint-Germain",
+      "shortName": "باريس",
+      "country": "فرنسا",
+      "logo": "",
+      "leagueIds": [
+        "ligue1",
+        "ucl"
+      ],
+      "colors": [
+        "#1D4ED8",
+        "#EF4444"
+      ]
+    }
   ],
   "channels": [
-    {"id":"ssc","name":"SSC","logo":"","country":"السعودية"},
-    {"id":"bein","name":"beIN Sports","logo":"","country":"قطر"},
-    {"id":"thmanyah","name":"ثمانية","logo":"","country":"السعودية"}
+    {
+      "id": "ssc",
+      "name": "SSC",
+      "logo": "",
+      "country": "السعودية"
+    },
+    {
+      "id": "bein",
+      "name": "beIN Sports",
+      "logo": "",
+      "country": "قطر"
+    },
+    {
+      "id": "thmanyah",
+      "name": "ثمانية",
+      "logo": "",
+      "country": "السعودية"
+    }
   ],
   "matches": []
 }
